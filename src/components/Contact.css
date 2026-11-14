@@ -385,7 +385,9 @@
   font-size: 14px;
   font-weight: 750;
   cursor: pointer;
-  box-shadow: 0 10px 25px rgba(40, 93, 255, 0.19);
+  box-shadow:
+    6px 6px 12px rgba(30, 66, 190, 0.24),
+    -5px -5px 10px rgba(255, 255, 255, 0.75);
   transition:
     transform 0.25s ease,
     box-shadow 0.25s ease;
@@ -397,8 +399,17 @@
 }
 
 .contact-submit:hover {
-  transform: translateY(-3px);
-  box-shadow: 0 15px 30px rgba(40, 93, 255, 0.28);
+  transform: translateY(-2px);
+  box-shadow:
+    8px 8px 16px rgba(30, 66, 190, 0.28),
+    -6px -6px 12px rgba(255, 255, 255, 0.85);
+}
+
+.contact-submit:active {
+  transform: translateY(0);
+  box-shadow:
+    inset 4px 4px 8px rgba(17, 27, 53, 0.24),
+    inset -3px -3px 7px rgba(255, 255, 255, 0.2);
 }
 
 .contact-submit:hover span {

@@ -1,5 +1,6 @@
 
 import React from "react";
+import { motion } from "framer-motion";
 import {
   siBootstrap,
   siCss,
@@ -11,6 +12,12 @@ import {
   siSwagger,
 } from "simple-icons";
 import "./Skills.css";
+import {
+  revealFadeVariants,
+  revealItemsVariants,
+  staggerItemsVariants,
+  useScrollReveal,
+} from "./scrollReveal";
 
 const skills = [
   {
@@ -72,10 +79,12 @@ const skills = [
 ];
 
 export default function Skills() {
+  const sectionReveal = useScrollReveal();
+
   return (
-    <section className="skills-section" id="skills">
+    <motion.section className="skills-section" id="skills" {...sectionReveal}>
       <div className="skills-container">
-        <div className="skills-heading">
+        <motion.div className="skills-heading" variants={revealItemsVariants}>
           <span className="skills-eyebrow">MY TOOLKIT</span>
 
           <h2>
@@ -86,13 +95,14 @@ export default function Skills() {
             Technologies I use to build modern, responsive
             and user-friendly web applications.
           </p>
-        </div>
+        </motion.div>
 
-        <div className="skills-bento">
+        <motion.div className="skills-bento" variants={staggerItemsVariants}>
           {skills.map((skill, index) => (
-            <article
+            <motion.article
               className={`skill-bento-card ${skill.className}`}
               key={skill.name}
+              variants={revealFadeVariants}
             >
               <div className="skill-card-top">
                 <div className="skill-icon">
@@ -120,10 +130,10 @@ export default function Skills() {
                 <p>{skill.description}</p>
               </div>
 
-            </article>
+            </motion.article>
           ))}
-        </div>
+        </motion.div>
       </div>
-    </section>
+    </motion.section>
   );
 }

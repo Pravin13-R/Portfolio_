@@ -1,86 +1,83 @@
 
 import React from "react";
+import { motion } from "framer-motion";
 import "./About.css";
+import {
+  revealItemsVariants,
+  staggerItemsVariants,
+  useScrollReveal,
+} from "./scrollReveal";
 
 export default function About() {
+  const sectionReveal = useScrollReveal();
+
   return (
-    <section className="about-section" id="about">
+    <motion.section className="about-section" id="about" {...sectionReveal}>
       <div className="about-container">
-        <div className="about-heading">
+        <motion.div className="about-heading" variants={revealItemsVariants}>
           <span className="about-eyebrow">GET TO KNOW ME</span>
           <h2>
             About <span>Me</span>
           </h2>
-        </div>
+        </motion.div>
 
-        <div className="about-content">
-          <div className="about-text">
-            <h3>
+        <motion.div className="about-content" variants={staggerItemsVariants}>
+          <motion.div className="about-text" variants={revealItemsVariants}>
+            <motion.h3 variants={revealItemsVariants}>
               Passionate about building
               <span> modern web experiences.</span>
-            </h3>
+            </motion.h3>
 
-            <p>
+            <motion.p variants={revealItemsVariants}>
               I'm Pravin R, a B.E. Mechanical Engineering graduate
               with a strong interest in frontend development.
               I enjoy creating clean, responsive, and user-friendly
               web applications using React.js and modern web technologies.
-            </p>
+            </motion.p>
 
-            <p>
+            <motion.p variants={revealItemsVariants}>
               I'm continuously improving my development skills through
               hands-on projects, exploring new technologies, and
               solving real-world problems. My goal is to contribute
               to meaningful projects while growing as a developer.
-            </p>
+            </motion.p>
 
-            <div className="about-tags">
+            <motion.div className="about-tags" variants={revealItemsVariants}>
               <span>Frontend Development</span>
               <span>UI Design</span>
               <span>Problem Solving</span>
-            </div>
+            </motion.div>
 
-            <a
+            <motion.a
+              variants={revealItemsVariants}
               href="/Pravin_R_Frontend_Developer_..pdf"
               target="_blank"
               rel="noreferrer"
               className="about-resume-link"
             >
               View Resume ↗
-            </a>
-          </div>
+            </motion.a>
+          </motion.div>
 
-          <div className="about-info">
-            <div className="info-item">
-              <span className="info-label">Education</span>
-              <span className="info-value">
-                B.E. 2026, Mahendra Engineering College
-              </span>
-            </div>
-
-            <div className="info-item">
-              <span className="info-label">Based in</span>
-              <span className="info-value">
-                Tamil Nadu, India
-              </span>
-            </div>
-
-            <div className="info-item">
-              <span className="info-label">Open to</span>
-              <span className="info-value">
-                Frontend roles, internships, remote work
-              </span>
-            </div>
-
-            <div className="info-item">
-              <span className="info-label">Learning now</span>
-              <span className="info-value">
-                MERN stack at LiveWire Institute
-              </span>
-            </div>
-          </div>
-        </div>
+          <motion.div className="about-info" variants={revealItemsVariants}>
+            {[
+              ["Education", "B.E. 2026, Mahendra Engineering College"],
+              ["Based in", "Tamil Nadu, India"],
+              ["Open to", "Frontend roles, internships, remote work"],
+              ["Learning now", "MERN stack at LiveWire Institute"],
+            ].map(([label, value]) => (
+              <motion.div
+                className="info-item"
+                key={label}
+                variants={revealItemsVariants}
+              >
+                <span className="info-label">{label}</span>
+                <span className="info-value">{value}</span>
+              </motion.div>
+            ))}
+          </motion.div>
+        </motion.div>
       </div>
-    </section>
+    </motion.section>
   );
 }

@@ -1,8 +1,17 @@
 
 import React, { useState } from "react";
+import { motion } from "framer-motion";
 import "./Contact.css";
+import {
+  revealFadeVariants,
+  revealItemsVariants,
+  staggerItemsVariants,
+  useScrollReveal,
+} from "./scrollReveal";
 
 const Contact = () => {
+  const sectionReveal = useScrollReveal();
+
   const [formData, setFormData] = useState({
     name: "",
     email: "",
@@ -36,10 +45,10 @@ const Contact = () => {
 
 
   return (
-    <section className="contact-section" id="contact">
+    <motion.section className="contact-section" id="contact" {...sectionReveal}>
       <div className="contact-container">
         {/* Section heading */}
-        <div className="contact-heading">
+        <motion.div className="contact-heading" variants={revealItemsVariants}>
           <span className="contact-eyebrow">
             <span className="status-dot"></span>
             GET IN TOUCH
@@ -56,22 +65,23 @@ const Contact = () => {
             ideas, and ways to build something meaningful together.
             Let's turn your ideas into reality.
           </p>
-        </div>
+        </motion.div>
 
         {/* Contact content */}
-        <div className="contact-grid">
+        <motion.div className="contact-grid" variants={staggerItemsVariants}>
           {/* Left side */}
-          <div className="contact-info">
-            <div className="contact-intro">
+          <motion.div className="contact-info" variants={revealItemsVariants}>
+            <motion.div className="contact-intro" variants={revealItemsVariants}>
               <span className="contact-label">CONTACT DETAILS</span>
               <h3>Let's start a conversation.</h3>
               <p>
                 Looking for a Frontend Developer or have an exciting
                 opportunity? Feel free to reach out.
               </p>
-            </div>
+            </motion.div>
 
-            <a
+            <motion.a
+              variants={revealFadeVariants}
               className="contact-email-card"
               href="mailto:rameshpravin1@gmail.com"
             >
@@ -94,9 +104,9 @@ const Contact = () => {
               </div>
 
               <span className="contact-arrow">↗</span>
-            </a>
+            </motion.a>
 
-            <div className="contact-location">
+            <motion.div className="contact-location" variants={revealItemsVariants}>
               <div className="contact-icon">
                 <svg
                   viewBox="0 0 24 24"
@@ -115,9 +125,9 @@ const Contact = () => {
                 <strong>Tamil Nadu, India</strong>
                 <small>Open to remote opportunities</small>
               </div>
-            </div>
+            </motion.div>
 
-            <div className="contact-socials">
+            <motion.div className="contact-socials" variants={revealItemsVariants}>
               <span className="contact-label">FIND ME ONLINE</span>
 
               <div className="social-links">
@@ -139,16 +149,16 @@ const Contact = () => {
                   LinkedIn <span>↗</span>
                 </a>
               </div>
-            </div>
-          </div>
+            </motion.div>
+          </motion.div>
 
           {/* Right side: form */}
-          <div className="contact-form-card">
-            <div className="form-heading">
+          <motion.div className="contact-form-card" variants={revealItemsVariants}>
+            <motion.div className="form-heading" variants={revealItemsVariants}>
               <span className="contact-label">SEND A MESSAGE</span>
               <h3>Tell me about your idea.</h3>
               <p>Fill out the form and let's connect.</p>
-            </div>
+            </motion.div>
 
             <form onSubmit={handleSubmit}>
               <div className="form-row">
@@ -213,18 +223,18 @@ const Contact = () => {
                 This opens your default email app to send the message.
               </p> */}
             </form>
-          </div>
-        </div>
+          </motion.div>
+        </motion.div>
 
         {/* Bottom CTA */}
-        <div className="contact-bottom">
+        <motion.div className="contact-bottom" variants={revealItemsVariants}>
           <span>GOOD THINGS START WITH A HELLO.</span>
           <a href="mailto:rameshpravin1@gmail.com">
             Say hello <span>↗</span>
           </a>
-        </div>
+        </motion.div>
       </div>
-    </section>
+    </motion.section>
   );
 };
 
