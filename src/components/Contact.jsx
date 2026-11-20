@@ -106,7 +106,7 @@ const Contact = () => {
               <span className="contact-arrow">↗</span>
             </motion.a>
 
-            <motion.div className="contact-location" variants={revealItemsVariants}>
+            <motion.div className="contact-focus" variants={revealItemsVariants}>
               <div className="contact-icon">
                 <svg
                   viewBox="0 0 24 24"
@@ -115,15 +115,15 @@ const Contact = () => {
                   strokeWidth="1.7"
                   aria-hidden="true"
                 >
-                  <path d="M20 10c0 5-8 12-8 12S4 15 4 10a8 8 0 1 1 16 0Z" />
-                  <circle cx="12" cy="10" r="2.5" />
+                  <rect x="3" y="7" width="18" height="14" rx="2" />
+                  <path d="M8 7V5a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2M3 12h18M10 12v2h4v-2" />
                 </svg>
               </div>
 
               <div className="contact-detail">
-                <span>Based in</span>
-                <strong>Tamil Nadu, India</strong>
-                <small>Open to remote opportunities</small>
+                <span>Open to</span>
+                <strong>Frontend Developer Roles</strong>
+                <small>Remote opportunities welcome</small>
               </div>
             </motion.div>
 

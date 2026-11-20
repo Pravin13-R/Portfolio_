@@ -229,9 +229,9 @@
   transform: translate(3px, -3px);
 }
 
-/* Location */
+/* Professional focus */
 
-.contact-location {
+.contact-focus {
   display: flex;
   align-items: center;
   gap: 16px;

@@ -479,7 +479,7 @@ nav a:hover {
   margin-bottom: 30px;
 }
 
-/* Staggered layered project cards */
+/* Project cards */
 
 #projects {
   --card-gap: 48px;
@@ -538,29 +538,21 @@ nav a:hover {
 }
 
 .project-card:nth-child(1) {
-  grid-column: 2;
-  grid-row: 1;
-  z-index: 3;
-}
-
-.project-card:nth-child(2) {
   grid-column: 1;
   grid-row: 1;
   z-index: 1;
-  translate:
-    var(--card-overlap)
-    calc(0px - var(--card-offset-y));
-  padding-right: calc(20px + var(--card-overlap));
+}
+
+.project-card:nth-child(2) {
+  grid-column: 2;
+  grid-row: 1;
+  z-index: 1;
 }
 
 .project-card:nth-child(3) {
   grid-column: 3;
   grid-row: 1;
   z-index: 1;
-  translate:
-    calc(0px - var(--card-overlap))
-    var(--card-offset-y);
-  padding-left: calc(20px + var(--card-overlap));
 }
 
 .project-card.is-active {

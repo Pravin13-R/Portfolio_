@@ -33,22 +33,22 @@ const projects = [
   },
 
   {
-    title: "Job Portal",
-    image: "/images/Job%20Portal.webp",
-    category: "Job Listing & Application Platform",
+    title: "CustomOrder",
+    image: "/images/CustomOrder.svg",
+    category: "Food Ordering Application",
     description:
-      "A job portal application that helps users explore job opportunities through an organized interface, making job discovery and application workflows easier.",
+      "A food-ordering app where customers can browse menu items, customize meals, manage a cart, and save and track orders in the browser.",
 
     features: [
-      "Job Listings",
-      "Job Search Interface",
-      "Job Details View",
-      "Responsive Design",
+      "Menu Browsing & Customization",
+      "Persistent Cart",
+      "Delivery Checkout",
+      "Local Order Tracking",
     ],
 
-    tech: ["JavaScript", "CSS", "REST APIs"],
+    tech: ["React", "Vite", "React Router", "Zustand"],
 
-    github: "https://github.com/Pravin13-R/Job-Portal",
+    github: "https://github.com/Pravin13-R/CustomOrder",
     demo: "",
   },
 
@@ -389,8 +389,9 @@ export default function App() {
             </h1>
 
             <p className="hero-description">
-              I build dashboards, job portals, and forms with React and JavaScript. My
-              engineering background shapes how I debug problems and design interfaces.
+              I build dashboards, recruitment workflows, and food-ordering
+              experiences with React and JavaScript. My engineering background
+              shapes how I debug problems and design interfaces.
             </p>
 
             <div className="hero-open-chip">
