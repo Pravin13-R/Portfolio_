@@ -152,11 +152,11 @@ const projectCardVariants = {
   }),
 };
 
-function ProjectActions({ project }) {
+function ProjectActions({ project, number }) {
   const projectUrl = project.demo || project.github;
 
   return (
-    <div className="project-card-actions">
+    <div className={`project-card-actions project-actions-card-${number}`}>
       <div className="project-links">
         <a
           href={project.github}
@@ -207,8 +207,13 @@ function ProjectCard({
     isActive: active,
     isMobile,
     reduceMotion,
-    rotation: number === 2 ? -rotation : number === 3 ? rotation : 0,
-    zIndex: number === 1 ? 3 : 1,
+    rotation:
+      number === 1
+        ? -rotation * 2.2
+        : number === 3
+          ? rotation * 2.2
+          : 0,
+    zIndex: number === 2 ? 4 : 2,
   };
   const interactionTarget = reduceMotion
     ? { zIndex: 20 }
@@ -229,14 +234,7 @@ function ProjectCard({
       aria-label={`Project ${projectNumber}: ${project.title}`}
       custom={cardLayout}
       variants={projectCardVariants}
-      whileHover={interactionTarget}
       whileTap={interactionTarget}
-      onHoverStart={() => onActivate(number)}
-      onHoverEnd={() => {
-        if (!cardRef.current?.querySelector(":focus-visible")) {
-          onDeactivate(number);
-        }
-      }}
       onFocusCapture={(event) => {
         if (event.target.matches(":focus-visible")) {
           onActivate(number);
@@ -282,7 +280,7 @@ function ProjectCard({
       </div>
 
       <div className="project-card-footer">
-        <ProjectActions project={project} />
+        <ProjectActions project={project} number={number} />
       </div>
     </motion.article>
   );

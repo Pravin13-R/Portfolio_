@@ -482,13 +482,17 @@ nav a:hover {
 /* Project cards */
 
 #projects {
-  --card-gap: 48px;
-  --card-overlap: 8px;
+  --card-gap: 10px;
+  --card-overlap: 18px;
   --card-offset-y: 24px;
   --card-rotate: 2deg;
   position: relative;
   margin: clamp(24px, 4vw, 48px) 4%;
   padding: clamp(38px, 5vw, 64px);
+  border-radius: 28px;
+  background: transparent;
+  box-shadow: none;
+  overflow: hidden;
 }
 
 #projects .eyebrow {
@@ -507,9 +511,10 @@ nav a:hover {
 #projects .projects-grid {
   position: relative;
   display: grid;
-  width: min(100%, 1080px);
-  grid-template-columns: minmax(0, 1fr) minmax(0, 1.08fr) minmax(0, 1fr);
+  width: min(100%, 1020px);
+  grid-template-columns: repeat(3, minmax(260px, 320px));
   gap: var(--card-gap);
+  justify-content: center;
   align-items: stretch;
   margin: 0 auto;
   padding-block: var(--card-offset-y);
@@ -519,12 +524,12 @@ nav a:hover {
   position: relative;
   display: flex;
   min-width: 0;
-  min-height: 440px;
+  min-height: 475px;
   flex-direction: column;
   gap: 14px;
-  padding: 20px;
-  border: 1px solid var(--line);
-  border-radius: 20px;
+  padding: 16px;
+  border: 1px solid color-mix(in srgb, var(--ink) 12%, var(--line));
+  border-radius: 14px;
   background: var(--surface);
   box-shadow:
     0 2px 6px color-mix(in srgb, var(--ink) 4%, transparent),
@@ -532,27 +537,38 @@ nav a:hover {
     0 3px 20px color-mix(in srgb, var(--blue) 5%, transparent);
   color: var(--ink);
   cursor: pointer;
+  isolation: isolate;
   transition:
     border-color 0.35s ease,
     box-shadow 0.35s ease;
 }
 
+.project-card::before {
+  position: absolute;
+  inset: 7px;
+  border: 1px solid color-mix(in srgb, var(--line) 72%, transparent);
+  border-radius: 9px;
+  content: "";
+  pointer-events: none;
+  z-index: -1;
+}
+
 .project-card:nth-child(1) {
   grid-column: 1;
   grid-row: 1;
-  z-index: 1;
+  translate: var(--card-overlap) 18px;
 }
 
 .project-card:nth-child(2) {
   grid-column: 2;
   grid-row: 1;
-  z-index: 1;
+  translate: 0 -8px;
 }
 
 .project-card:nth-child(3) {
   grid-column: 3;
   grid-row: 1;
-  z-index: 1;
+  translate: calc(0px - var(--card-overlap)) 18px;
 }
 
 .project-card.is-active {
@@ -566,12 +582,6 @@ nav a:hover {
 
 .project-card:has(:focus-visible) {
   z-index: 20 !important;
-}
-
-@media (hover: hover) and (pointer: fine) {
-  .project-card:hover {
-    z-index: 20 !important;
-  }
 }
 
 .project-card-meta {
@@ -644,6 +654,10 @@ nav a:hover {
   gap: 6px;
 }
 
+#projects .project-card:nth-child(3) .tech-list {
+  transform: translateX(8px);
+}
+
 .tech-list span {
   padding: 5px 8px;
   border: 1px solid var(--line);
@@ -660,6 +674,18 @@ nav a:hover {
 .project-card-actions {
   display: grid;
   gap: 8px;
+}
+
+.project-actions-card-2 .project-links {
+  justify-content: center;
+}
+
+.project-actions-card-2 .demo-status {
+  text-align: center;
+}
+
+.project-actions-card-3 .project-links {
+  justify-content: flex-end;
 }
 
 .project-links {
@@ -831,6 +857,12 @@ footer {
 
 @media (max-width: 700px) {
   body {
+    background: linear-gradient(
+      180deg,
+      #f7f9ff 0%,
+      #edf3ff 42%,
+      #ffffff 100%
+    );
     background-attachment: scroll;
   }
 }
