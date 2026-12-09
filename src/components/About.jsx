@@ -61,10 +61,10 @@ export default function About() {
 
           <m.div className="about-info" variants={revealItemsVariants}>
             {[
-              ["Education", "B.E. 2026, Mahendra Engineering College"],
-              ["Based in", "Tamil Nadu, India"],
-              ["Open to", "Frontend roles, internships, remote work"],
-              ["Learning now", "MERN stack at LiveWire Institute"],
+              ["Education", "B.E. 2026,  Mahendra Engineering College"],
+              ["Based in",  "Tamil Nadu, India"],
+              ["Open to",  "Frontend roles, internships, remote work"],
+              ["Learning now",  "MERN stack at LiveWire Institute"],
             ].map(([label, value]) => (
               <m.div
                 className="info-item"
