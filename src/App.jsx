@@ -41,7 +41,7 @@ const projects = [
     tech: ["React", "Vite", "React Router", "Zustand"],
 
     github: "https://github.com/Pravin13-R/CustomOrder",
-    demo: "",
+    demo: "https://custom-order-seven.vercel.app/",
   },
 
   {
