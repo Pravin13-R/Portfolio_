@@ -1,6 +1,12 @@
 
 import React, { useEffect, useRef, useState } from "react";
-import { MotionConfig, motion, useReducedMotion } from "framer-motion";
+import {
+  LazyMotion,
+  MotionConfig,
+  domAnimation,
+  m as motion,
+  useReducedMotion,
+} from "framer-motion";
 import Skills from "./components/Skills";
 import About from "./components/About";
 import Contact from "./components/Contact.jsx";
@@ -19,13 +25,6 @@ const projects = [
     description:
       "A recruitment management application designed to simplify candidate management and organize the hiring process through a clean, user-friendly interface.",
 
-    features: [
-      "Candidate Management",
-      "Recruitment Dashboard",
-      "Hiring Workflow Organization",
-      "Responsive User Interface",
-    ],
-
     tech: ["React.js", "JavaScript", "Bootstrap", "CSS"],
 
     github: "https://github.com/Pravin13-R/Hire_Flow",
@@ -39,13 +38,6 @@ const projects = [
     description:
       "A food-ordering app where customers can browse menu items, customize meals, manage a cart, and save and track orders in the browser.",
 
-    features: [
-      "Menu Browsing & Customization",
-      "Persistent Cart",
-      "Delivery Checkout",
-      "Local Order Tracking",
-    ],
-
     tech: ["React", "Vite", "React Router", "Zustand"],
 
     github: "https://github.com/Pravin13-R/CustomOrder",
@@ -58,13 +50,6 @@ const projects = [
     category: "Resume Creation Application",
     description:
       "A resume builder application that allows users to organize their professional information and create structured resumes through an intuitive interface.",
-
-    features: [
-      "Resume Information Form",
-      "Resume Preview",
-      "Structured Resume Layout",
-      "User-Friendly Interface",
-    ],
 
     tech: ["JavaScript", "CSS", "HTML5"],
 
@@ -344,7 +329,8 @@ export default function App() {
   const footerReveal = useScrollReveal();
 
   return (
-    <MotionConfig reducedMotion="user">
+    <LazyMotion features={domAnimation}>
+      <MotionConfig reducedMotion="user">
       <>
       <header className="navbar">
         <a href="#home" className="logo">
@@ -403,7 +389,7 @@ export default function App() {
               </a>
 
               <a
-                href="/Pravin_R_Frontend_Developer_..pdf"
+                href="/Pravin_R_Frontend_Developer_Resume_.pdf"
                 download
                 className="button secondary"
               >
@@ -494,6 +480,7 @@ export default function App() {
         </div>
       </motion.footer>
       </>
-    </MotionConfig>
+      </MotionConfig>
+    </LazyMotion>
   );
 }

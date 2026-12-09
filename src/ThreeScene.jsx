@@ -20,9 +20,12 @@ function FloatingShape({ position, scale = 1, color = "#22d3ee", reducedMotion }
   const ref = useRef(null);
 
   useFrame((_, delta) => {
-    if (!ref.current || reducedMotion) return;
-    ref.current.rotation.x += delta * 0.25;
-    ref.current.rotation.y += delta * 0.4;
+    if (reducedMotion) return;
+    const mesh = ref.current;
+    if (!mesh) return;
+
+    mesh.rotation.x += delta * 0.25;
+    mesh.rotation.y += delta * 0.4;
   });
 
   return (
