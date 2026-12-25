@@ -1,3 +1,5 @@
+import { useMemo } from "react";
+
 export const revealSectionVariants = {
   hidden: { opacity: 0, y: 24, scale: 0.985 },
   visible: {
@@ -41,15 +43,20 @@ export const staggerItemsVariants = {
   },
 };
 
+const DEFAULT_VIEWPORT = {
+  once: true,
+  amount: 0.08,
+  margin: "0px 0px 12% 0px",
+};
+
 export function useScrollReveal(variants = revealSectionVariants) {
-  return {
-    variants,
-    initial: "hidden",
-    whileInView: "visible",
-    viewport: {
-      once: true,
-      amount: 0.08,
-      margin: `0px 0px ${Math.round(window.innerHeight * 0.12)}px 0px`,
-    },
-  };
+  return useMemo(
+    () => ({
+      variants,
+      initial: "hidden",
+      whileInView: "visible",
+      viewport: DEFAULT_VIEWPORT,
+    }),
+    [variants],
+  );
 }

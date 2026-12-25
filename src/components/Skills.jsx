@@ -4,10 +4,14 @@ import { m as motion } from "framer-motion";
 import {
   siBootstrap,
   siCss,
+  siExpress,
   siGit,
   siGithub,
   siHtml5,
   siJavascript,
+  siMongodb,
+  siNodedotjs,
+  siPostman,
   siReact,
   siSwagger,
 } from "simple-icons";
@@ -35,6 +39,27 @@ const skills = [
     description: "Creating dynamic and functional web experiences.",
   },
   {
+    name: "Node.js",
+    category: "Runtime Environment",
+    icon: siNodedotjs,
+    className: "nodejs",
+    description: "Running scalable server-side JavaScript applications.",
+  },
+  {
+    name: "MongoDB",
+    category: "NoSQL Database",
+    icon: siMongodb,
+    className: "mongodb",
+    description: "Storing and managing flexible document-based data.",
+  },
+  {
+    name: "Express.js",
+    category: "Backend Framework",
+    icon: siExpress,
+    className: "express",
+    description: "Building fast REST APIs and backend middleware.",
+  },
+  {
     name: "HTML5",
     category: "Markup",
     icon: siHtml5,
@@ -56,6 +81,20 @@ const skills = [
     description: "Building responsive layouts with UI components.",
   },
   {
+    name: "REST APIs",
+    category: "API Integration",
+    icon: siSwagger,
+    className: "api",
+    description: "Connecting frontend applications with APIs.",
+  },
+  {
+    name: "Postman",
+    category: "API Testing Tool",
+    icon: siPostman,
+    className: "postman",
+    description: "Testing, debugging, and documenting API endpoints.",
+  },
+  {
     name: "Git",
     category: "Version Control",
     icon: siGit,
@@ -68,13 +107,6 @@ const skills = [
     icon: siGithub,
     className: "github",
     description: "Collaborating and hosting development projects.",
-  },
-  {
-    name: "REST APIs",
-    category: "API Integration",
-    icon: siSwagger,
-    className: "api",
-    description: "Connecting frontend applications with APIs.",
   },
 ];
 
@@ -92,8 +124,8 @@ export default function Skills() {
           </h2>
 
           <p>
-            Technologies I use to build modern, responsive
-            and user-friendly web applications.
+            Technologies and tools I use to build modern, responsive,
+            and full-stack MERN web applications.
           </p>
         </motion.div>
 

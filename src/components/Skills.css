@@ -85,20 +85,21 @@
 
 /* Bento Card Sizes */
 
-.skill-bento-card.react {
+.skill-bento-card.react,
+.skill-bento-card.javascript,
+.skill-bento-card.nodejs,
+.skill-bento-card.mongodb {
   grid-column: span 2;
 }
 
-.skill-bento-card.javascript {
-  grid-column: span 2;
-}
-
+.skill-bento-card.express,
 .skill-bento-card.html,
 .skill-bento-card.css,
 .skill-bento-card.bootstrap,
 .skill-bento-card.git,
 .skill-bento-card.github,
-.skill-bento-card.api {
+.skill-bento-card.api,
+.skill-bento-card.postman {
   grid-column: span 1;
 }
 
@@ -190,6 +191,26 @@
   color: #a88700;
 }
 
+.skill-bento-card.nodejs .skill-icon {
+  background: #e9f7e8;
+  color: #3c873a;
+}
+
+.skill-bento-card.mongodb .skill-icon {
+  background: #e6f7ec;
+  color: #007b42;
+}
+
+.skill-bento-card.express .skill-icon {
+  background: #eef0f4;
+  color: #222938;
+}
+
+.skill-bento-card.postman .skill-icon {
+  background: #fff0e8;
+  color: #e85d2a;
+}
+
 .skill-bento-card.html .skill-icon {
   background: #fff0e8;
   color: #e45b2c;
@@ -227,13 +248,12 @@
     grid-template-columns: repeat(3, minmax(0, 1fr));
   }
 
-  .skill-bento-card.react {
-    grid-column: span 2;
-    grid-row: span 1;
-  }
-
-  .skill-bento-card.javascript {
+  .skill-bento-card.react,
+  .skill-bento-card.javascript,
+  .skill-bento-card.nodejs,
+  .skill-bento-card.mongodb {
     grid-column: span 1;
+    grid-row: span 1;
   }
 }
 
@@ -249,7 +269,9 @@
   }
 
   .skill-bento-card.react,
-  .skill-bento-card.javascript {
+  .skill-bento-card.javascript,
+  .skill-bento-card.nodejs,
+  .skill-bento-card.mongodb {
     grid-column: span 2;
   }
 
@@ -265,12 +287,16 @@
 
   .skill-bento-card.react,
   .skill-bento-card.javascript,
+  .skill-bento-card.nodejs,
+  .skill-bento-card.mongodb,
+  .skill-bento-card.express,
   .skill-bento-card.html,
   .skill-bento-card.css,
   .skill-bento-card.bootstrap,
   .skill-bento-card.git,
   .skill-bento-card.github,
-  .skill-bento-card.api {
+  .skill-bento-card.api,
+  .skill-bento-card.postman {
     grid-column: span 1;
   }
 

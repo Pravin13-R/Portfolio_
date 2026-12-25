@@ -75,7 +75,7 @@ const Contact = () => {
               <span className="contact-label">CONTACT DETAILS</span>
               <h3>Let's start a conversation.</h3>
               <p>
-                Looking for a Frontend Developer or have an exciting
+                Looking for a MERN Stack Developer or have an exciting
                 opportunity? Feel free to reach out.
               </p>
             </motion.div>
@@ -122,7 +122,7 @@ const Contact = () => {
 
               <div className="contact-detail">
                 <span>Open to</span>
-                <strong>Frontend Developer Roles</strong>
+                <strong>MERN Stack Developer Roles</strong>
                 <small>Remote opportunities welcome</small>
               </div>
             </motion.div>

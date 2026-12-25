@@ -1,0 +1,22 @@
+﻿<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 507" width="900" height="507" font-family="Arial,sans-serif">
+  <rect width="900" height="507" fill="#10283a"/>
+  <path fill="#50e6ba" d="M91 46 57 89h22l-7 26 37-46H87z"/>
+  <text x="124" y="99" font-size="52" font-weight="700" fill="white">Smart ERP</text>
+  <text x="827" y="92" text-anchor="end" font-size="19" letter-spacing="3" fill="#99c5ce">SHOP OVERVIEW</text>
+  <rect x="60" y="145" width="780" height="305" rx="22" fill="#f4fafb"/>
+  <g fill="#10283a" font-size="25" font-weight="bold">
+    <text x="96" y="201">Weekly sales</text>
+    <text x="563" y="201">Low stock</text>
+  </g>
+  <path stroke="#d3e2e6" d="M96 250h398M96 315h398M96 380h398M528 185v222"/>
+  <path fill="#bcefe5" d="M96 355 162 315 228 333 294 272 360 303 426 251 494 232V380H96Z"/>
+  <path stroke="#098877" stroke-width="7" stroke-linejoin="round" fill="none" d="M96 355 162 315 228 333 294 272 360 303 426 251 494 232"/>
+  <g font-size="20" fill="#385361">
+    <text x="96" y="411">Mon</text><text x="274" y="411">Thu</text><text x="458" y="411">Sun</text>
+    <text x="563" y="261">LED bulbs</text><text x="563" y="322">Switches</text><text x="563" y="383">Sockets</text>
+  </g>
+  <path stroke="#ffdfbc" stroke-width="38" stroke-linecap="round" d="M741 254h39M741 315h39M741 376h39"/>
+  <g fill="#923f0b" font-size="18" text-anchor="middle">
+    <text x="760" y="260">2 left</text><text x="760" y="321">4 left</text><text x="760" y="382">6 left</text>
+  </g>
+</svg>

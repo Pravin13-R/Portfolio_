@@ -30,7 +30,7 @@ export default function About() {
 
             <m.p variants={revealItemsVariants}>
               I'm Pravin R, a B.E. Mechanical Engineering graduate
-              with a strong interest in frontend development.
+              with a strong interest in MERN stack development.
               I enjoy creating clean, responsive, and user-friendly
               web applications using React.js and modern web technologies.
             </m.p>
@@ -43,7 +43,7 @@ export default function About() {
             </m.p>
 
             <m.div className="about-tags" variants={revealItemsVariants}>
-              <span>Frontend Development</span>
+              <span>MERN Stack Development</span>
               <span>UI Design</span>
               <span>Problem Solving</span>
             </m.div>
@@ -63,7 +63,7 @@ export default function About() {
             {[
               ["Education", "B.E. 2026,  Mahendra Engineering College"],
               ["Based in",  "Tamil Nadu, India"],
-              ["Open to",  "Frontend roles, internships, remote work"],
+              ["Open to",  "MERN stack roles, internships, remote work"],
               ["Learning now",  "MERN stack at LiveWire Institute"],
             ].map(([label, value]) => (
               <m.div

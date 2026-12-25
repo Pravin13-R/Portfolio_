@@ -1,5 +1,5 @@
 
-import React, { useEffect, useRef, useState } from "react";
+import { memo, useCallback, useEffect, useMemo, useRef, useState } from "react";
 import {
   LazyMotion,
   MotionConfig,
@@ -32,6 +32,18 @@ const projects = [
   },
 
   {
+    title: "Smart ERP Management System",
+    image: "/images/SmartERP.svg",
+    category: "Electrical Shop Management",
+    description:
+      "Electrical shop staff can track stock, print invoices, and manage supplier orders. An AI assistant explains sales trends and suggests when to reorder.",
+
+    tech: ["React", "Node.js", "Express", "MongoDB"],
+
+    github: "https://github.com/Pravin13-R/smart-erp-electrical-shop",
+  },
+
+  {
     title: "CustomOrder",
     image: "/images/CustomOrder.svg",
     category: "Food Ordering Application",
@@ -42,19 +54,6 @@ const projects = [
 
     github: "https://github.com/Pravin13-R/CustomOrder",
     demo: "https://custom-order-seven.vercel.app/",
-  },
-
-  {
-    title: "Resume Builder",
-    image: "/images/Resume%20Builder.webp",
-    category: "Resume Creation Application",
-    description:
-      "A resume builder application that allows users to organize their professional information and create structured resumes through an intuitive interface.",
-
-    tech: ["JavaScript", "CSS", "HTML5"],
-
-    github: "https://github.com/Pravin13-R/Resume-Builder",
-    demo: "https://resume-builder-five-iota-38.vercel.app/",
   },
 ];
 
@@ -138,8 +137,6 @@ const projectCardVariants = {
 };
 
 function ProjectActions({ project, number }) {
-  const projectUrl = project.demo || project.github;
-
   return (
     <div className={`project-card-actions project-actions-card-${number}`}>
       <div className="project-links">
@@ -152,29 +149,41 @@ function ProjectActions({ project, number }) {
           GitHub ↗
         </a>
 
-        <a
-          className="view-project"
-          href={projectUrl}
-          target="_blank"
-          rel="noreferrer"
-          aria-label={
-            project.demo
-              ? `View ${project.title} project`
-              : `View ${project.title} on GitHub; live demo coming soon`
-          }
-        >
-          View Project ↗
-        </a>
+        {project.demo && (
+          <a
+            className="view-project"
+            href={project.demo}
+            target="_blank"
+            rel="noreferrer"
+            aria-label={`View ${project.title} project`}
+          >
+            View Project ↗
+          </a>
+        )}
       </div>
-
-      {!project.demo && (
-        <p className="demo-status">Live demo coming soon</p>
-      )}
     </div>
   );
 }
 
-function ProjectCard({
+const HERO_NAME_LETTERS = Array.from("Pravin R");
+
+const REDUCED_TAP_TARGET = { zIndex: 20 };
+const MOBILE_TAP_TARGET = {
+  zIndex: 20,
+  y: 0,
+  rotate: 0,
+  scale: 1,
+  transition: { duration: 0.35, ease: "easeOut" },
+};
+const DESKTOP_TAP_TARGET = {
+  zIndex: 20,
+  y: -4,
+  rotate: 0,
+  scale: 1,
+  transition: { duration: 0.35, ease: "easeOut" },
+};
+
+const ProjectCard = memo(function ProjectCard({
   active,
   hasActiveCard,
   isMobile,
@@ -201,14 +210,10 @@ function ProjectCard({
     zIndex: number === 2 ? 4 : 2,
   };
   const interactionTarget = reduceMotion
-    ? { zIndex: 20 }
-    : {
-        zIndex: 20,
-        y: isMobile ? 0 : -4,
-        rotate: 0,
-        scale: 1,
-        transition: { duration: 0.35, ease: "easeOut" },
-      };
+    ? REDUCED_TAP_TARGET
+    : isMobile
+      ? MOBILE_TAP_TARGET
+      : DESKTOP_TAP_TARGET;
 
   return (
     <motion.article
@@ -269,24 +274,29 @@ function ProjectCard({
       </div>
     </motion.article>
   );
-}
+});
 
 function ProjectsSection({ reveal }) {
   const [activeCard, setActiveCard] = useState(null);
   const reduceMotion = useReducedMotion() ?? false;
   const { isMobile, rotation } = useProjectLayout();
 
-  const activateCard = (number) => setActiveCard(number);
-  const deactivateCard = (number) => {
+  const activateCard = useCallback((number) => setActiveCard(number), []);
+  const deactivateCard = useCallback((number) => {
     setActiveCard((current) => (current === number ? null : current));
-  };
+  }, []);
+
+  const sectionViewport = useMemo(
+    () => ({ ...reveal.viewport, amount: 0.08 }),
+    [reveal.viewport],
+  );
 
   return (
     <motion.section
       id="projects"
       className="section"
       {...reveal}
-      viewport={{ ...reveal.viewport, amount: 0.08 }}
+      viewport={sectionViewport}
     >
       <motion.p className="eyebrow" variants={revealItemsVariants}>
         SELECTED WORK
@@ -294,7 +304,7 @@ function ProjectsSection({ reveal }) {
       <motion.h2 variants={revealItemsVariants}>Projects I've Built</motion.h2>
 
       <motion.p className="section-description" variants={revealItemsVariants}>
-        A selection of projects showcasing my frontend work.
+        A selection of projects showcasing my MERN stack development work.
       </motion.p>
 
       <motion.div
@@ -327,6 +337,10 @@ function ProjectsSection({ reveal }) {
 export default function App() {
   const projectsReveal = useScrollReveal();
   const footerReveal = useScrollReveal();
+  const footerViewport = useMemo(
+    () => ({ ...footerReveal.viewport, amount: 0.01 }),
+    [footerReveal.viewport],
+  );
 
   return (
     <LazyMotion features={domAnimation}>
@@ -354,13 +368,13 @@ export default function App() {
         {/* HERO */}
         <section className="hero" id="home">
           <div className="hero-content">
-            <p className="eyebrow">FRONTEND DEVELOPER</p>
+            <p className="eyebrow">MERN STACK DEVELOPER</p>
 
             <h1 className="hero-title">
               Hi, I'm
               <br />
               <span className="hero-name">
-                {Array.from("Pravin R").map((character, index) => (
+                {HERO_NAME_LETTERS.map((character, index) => (
                   <span
                     className="hero-name-letter"
                     key={`${character}-${index}`}
@@ -429,10 +443,12 @@ export default function App() {
               <div className="hero-image">
                 <img
                   src="/images/pravin.jpeg.webp"
-                  alt="Pravin R - Frontend Developer"
+                  alt="Pravin R - MERN Stack Developer"
                   width="700"
                   height="536"
-                  decoding="async"
+                  loading="eager"
+                  fetchPriority="high"
+                  decoding="sync"
                 />
               </div>
             </div>
@@ -455,7 +471,7 @@ export default function App() {
 
       <motion.footer
         {...footerReveal}
-        viewport={{ ...footerReveal.viewport, amount: 0.01 }}
+        viewport={footerViewport}
       >
         <div className="footer-content">
           <span>© 2026 Pravin R · Built with React</span>

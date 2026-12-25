@@ -1,6 +1,6 @@
-# Pravin R — React Frontend Developer
+# Pravin R — MERN Stack Developer
 
-I built this portfolio to show my frontend projects, skills, and experience as I move from mechanical engineering into software development.
+I built this portfolio to show my MERN stack development projects, skills, and experience as I move from mechanical engineering into software development.
 
 ## Why I used 3D
 
@@ -44,13 +44,10 @@ TODO: [add a mobile screenshot]
 
 ## Project images
 
-TODO: Add project screenshots at:
-
-- `public/images/projects/hireflow.png`
-- `public/images/projects/jobzen.png`
-- `public/images/projects/resume-builder.png`
-
-Until I add these images, the cards show a gradient placeholder. The portfolio also uses `public/og-image.png` for social previews.
+- `public/images/HireFlow Recruitment.webp`
+- `public/images/CustomOrder.svg`
+- `public/images/SmartERP.svg`
+ The portfolio also uses `public/og-image.png` for social previews.
 
 ## Netlify Forms
 
