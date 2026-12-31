@@ -522,10 +522,10 @@ export default function App() {
                   ></div>
                   <div className="relative aspect-square w-[min(300px,72vw)] rounded-full bg-[linear-gradient(135deg,#ffffff,#dce5ff)] p-2 shadow-[0_25px_65px_rgba(40,93,255,0.14)] transition-[transform,box-shadow] duration-[450ms] group-hover:scale-[1.035] group-hover:shadow-[0_30px_80px_rgba(40,93,255,0.23)] motion-reduce:transition-none min-[601px]:w-[min(390px,75vw)]">
                     <img
-                      src="/images/pravin.jpeg.webp"
+                      src="/images/pravin1.png"
                       alt="Pravin R - MERN Stack Developer"
-                      width="700"
-                      height="536"
+                      width="1122"
+                      height="1402"
                       loading="eager"
                       fetchPriority="high"
                       decoding="sync"
