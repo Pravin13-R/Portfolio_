@@ -1,4 +1,3 @@
-
 import { memo, useCallback, useEffect, useMemo, useRef, useState } from "react";
 import {
   LazyMotion,
@@ -16,16 +15,15 @@ import {
   useScrollReveal,
 } from "./components/scrollReveal";
 
-
 const projects = [
   {
     title: "HireFlow",
     image: "/images/HireFlow%20Recruitment.webp",
     category: "Recruitment Management System",
     description:
-      "A recruitment management application designed to simplify candidate management and organize the hiring process through a clean, user-friendly interface.",
+      "A secure MERN recruitment platform with role-based access, Kanban candidate tracking, conflict-free interviews, resume management, and live hiring analytics.",
 
-    tech: ["React.js", "JavaScript", "Bootstrap", "CSS"],
+    tech: ["React", "Node.js", "Express", "MongoDB", "JWT"],
 
     github: "https://github.com/Pravin13-R/Hire_Flow",
     demo: "https://hireflowcrm.netlify.app/",
@@ -36,9 +34,9 @@ const projects = [
     image: "/images/SmartERP.svg",
     category: "Electrical Shop Management",
     description:
-      "Electrical shop staff can track stock, print invoices, and manage supplier orders. An AI assistant explains sales trends and suggests when to reorder.",
+      "A role-protected MERN ERP for electrical retail shops with atomic stock and billing, purchase workflows, printable invoices, analytics, and read-only Gemini insights.",
 
-    tech: ["React", "Node.js", "Express", "MongoDB"],
+    tech: ["React", "Node.js", "Express", "MongoDB", "Gemini"],
 
     github: "https://github.com/Pravin13-R/smart-erp-electrical-shop",
   },
@@ -56,7 +54,6 @@ const projects = [
     demo: "https://custom-order-seven.vercel.app/",
   },
 ];
-
 
 function useProjectLayout() {
   const [layout, setLayout] = useState(
@@ -137,25 +134,33 @@ const projectCardVariants = {
 };
 
 function ProjectActions({ project, number }) {
+  const justifyClass =
+    number === 2
+      ? "justify-center"
+      : number === 3
+        ? "justify-end"
+        : "justify-start";
+
   return (
-    <div className={`project-card-actions project-actions-card-${number}`}>
-      <div className="project-links">
+    <div className="grid gap-2">
+      <div className={`flex flex-wrap gap-2 ${justifyClass}`}>
         <a
           href={project.github}
           target="_blank"
           rel="noreferrer"
           aria-label={`View ${project.title} on GitHub`}
+          className="inline-flex min-h-[38px] items-center rounded-[9px] border border-line bg-surface px-3 py-2 text-[12px] font-bold text-ink transition-[border-color,background-color,color] duration-200 hover:border-blue/45 hover:bg-blue/5 hover:text-blue focus-visible:outline-3 focus-visible:outline-offset-3 focus-visible:outline-blue motion-reduce:transition-none"
         >
           GitHub ↗
         </a>
 
         {project.demo && (
           <a
-            className="view-project"
             href={project.demo}
             target="_blank"
             rel="noreferrer"
             aria-label={`View ${project.title} project`}
+            className="inline-flex min-h-[38px] items-center rounded-[9px] border border-blue bg-blue px-3 py-2 text-[12px] font-bold text-surface transition-[border-color,background-color,color] duration-200 hover:border-[color-mix(in_srgb,var(--color-blue)_80%,var(--color-ink))] hover:bg-[color-mix(in_srgb,var(--color-blue)_80%,var(--color-ink))] hover:text-surface focus-visible:outline-3 focus-visible:outline-offset-3 focus-visible:outline-blue motion-reduce:transition-none"
           >
             View Project ↗
           </a>
@@ -218,9 +223,9 @@ const ProjectCard = memo(function ProjectCard({
   return (
     <motion.article
       ref={cardRef}
-      className={`project-card${active ? " is-active" : ""}${
-        hasActiveCard && !active ? " is-deemphasized" : ""
-      }${reduceMotion ? " motion-reduced" : ""}`}
+      className={`project-card isolate relative flex min-h-0 min-w-0 cursor-pointer flex-col gap-3.5 rounded-[14px] border border-[color-mix(in_srgb,var(--color-ink)_12%,var(--color-line))] bg-surface p-5 text-ink transition-[border-color,box-shadow] duration-350 motion-reduce:transition-none min-[601px]:min-h-[475px] min-[601px]:p-4${
+        active ? " is-active" : ""
+      }`}
       aria-label={`Project ${projectNumber}: ${project.title}`}
       custom={cardLayout}
       variants={projectCardVariants}
@@ -241,12 +246,15 @@ const ProjectCard = memo(function ProjectCard({
         }
       }}
     >
-      <div className="project-card-meta">
+      <div className="flex items-center justify-between text-[11px] font-bold tracking-[1.2px] text-blue">
         <span>PROJECT {projectNumber}</span>
-        <span className="project-meta-dot" aria-hidden="true"></span>
+        <span
+          className="h-2 w-2 shrink-0 rounded-full bg-[linear-gradient(135deg,var(--color-blue),var(--color-purple))]"
+          aria-hidden="true"
+        ></span>
       </div>
 
-      <div className="project-image">
+      <div className="aspect-video w-full shrink-0 overflow-hidden rounded-[14px] border border-line bg-bg">
         <img
           src={project.image}
           alt={`${project.title} screenshot: ${project.category}`}
@@ -254,22 +262,37 @@ const ProjectCard = memo(function ProjectCard({
           height="507"
           loading="lazy"
           decoding="async"
+          className="block h-full w-full object-cover object-top"
         />
       </div>
 
-      <div className="project-copy">
-        <p className="project-category">{project.category}</p>
-        <h3>{project.title}</h3>
-        <p className="project-summary">{project.description}</p>
+      <div className="grid gap-1.5">
+        <p className="m-0 text-[11px] font-bold tracking-[0.8px] text-blue uppercase">
+          {project.category}
+        </p>
+        <h3 className="m-0 text-[clamp(20px,2vw,24px)] tracking-[-0.4px] text-ink">
+          {project.title}
+        </h3>
+        <p className="m-0 text-[13px] leading-[1.55] text-muted">
+          {project.description}
+        </p>
       </div>
 
-      <div className="tech-list" aria-label={`${project.title} technologies`}>
+      <div
+        className={`flex flex-wrap gap-1.5${number === 3 ? " translate-x-2" : ""}`}
+        aria-label={`${project.title} technologies`}
+      >
         {project.tech.map((tech) => (
-          <span key={tech}>{tech}</span>
+          <span
+            key={tech}
+            className="rounded-[20px] border border-line bg-blue/5 px-2 py-[5px] text-[11px] text-muted"
+          >
+            {tech}
+          </span>
         ))}
       </div>
 
-      <div className="project-card-footer">
+      <div className="mt-auto">
         <ProjectActions project={project} number={number} />
       </div>
     </motion.article>
@@ -294,21 +317,32 @@ function ProjectsSection({ reveal }) {
   return (
     <motion.section
       id="projects"
-      className="section"
+      className="relative mx-[3%] my-6 overflow-hidden rounded-[22px] bg-transparent px-[22px] py-[38px] shadow-none min-[601px]:mx-[4%] min-[601px]:my-[clamp(24px,4vw,48px)] min-[601px]:rounded-[28px] min-[601px]:p-[clamp(38px,5vw,64px)]"
       {...reveal}
       viewport={sectionViewport}
     >
-      <motion.p className="eyebrow" variants={revealItemsVariants}>
+      <motion.p
+        className="text-[12px] font-bold tracking-[2px] text-blue"
+        variants={revealItemsVariants}
+      >
         SELECTED WORK
       </motion.p>
-      <motion.h2 variants={revealItemsVariants}>Projects I've Built</motion.h2>
+      <motion.h2
+        className="mt-2.5 mb-[30px] text-[clamp(30px,3.8vw,42px)] text-ink"
+        variants={revealItemsVariants}
+      >
+        Projects I've Built
+      </motion.h2>
 
-      <motion.p className="section-description" variants={revealItemsVariants}>
+      <motion.p
+        className="-mt-[15px] mb-[30px] text-muted"
+        variants={revealItemsVariants}
+      >
         A selection of projects showcasing my MERN stack development work.
       </motion.p>
 
       <motion.div
-        className="projects-grid"
+        className="relative mx-auto grid w-full grid-cols-1 items-stretch justify-center gap-8 py-0 min-[601px]:max-w-[1020px] min-[601px]:grid-cols-2 min-[601px]:gap-x-12 min-[601px]:gap-y-8 min-[601px]:py-[var(--card-offset-y)] min-[1025px]:grid-cols-[repeat(3,minmax(260px,320px))] min-[1025px]:gap-[var(--card-gap)]"
         variants={projectGridVariants}
       >
         {projects.map((project, index) => {
@@ -334,6 +368,18 @@ function ProjectsSection({ reveal }) {
   );
 }
 
+const BUTTON_BASE =
+  "inline-block rounded-[10px] px-[18px] py-3 text-[14px] font-bold transition-[transform,box-shadow,background-color] duration-200 hover:-translate-y-0.5 active:translate-y-0 active:shadow-[inset_3px_3px_6px_rgba(17,27,53,0.2),inset_-3px_-3px_6px_rgba(255,255,255,0.25)] focus-visible:outline-3 focus-visible:outline-offset-4 focus-visible:outline-blue/45";
+
+const BUTTON_PRIMARY =
+  "bg-gradient-to-r from-blue to-[#6d55ed] text-white shadow-[5px_5px_12px_rgba(49,93,245,0.22),-5px_-5px_12px_rgba(255,255,255,0.85)] hover:shadow-[7px_7px_16px_rgba(49,93,245,0.28),-6px_-6px_14px_rgba(255,255,255,0.95)]";
+
+const BUTTON_SECONDARY =
+  "border border-blue bg-white text-blue shadow-[5px_5px_10px_rgba(34,52,94,0.12),-5px_-5px_10px_rgba(255,255,255,0.9)] hover:shadow-[7px_7px_14px_rgba(34,52,94,0.16),-6px_-6px_12px_rgba(255,255,255,1)]";
+
+const NAV_LINK =
+  "nav-link relative px-1 py-2 text-[14px] font-semibold text-muted transition-colors duration-200 hover:text-blue";
+
 export default function App() {
   const projectsReveal = useScrollReveal();
   const footerReveal = useScrollReveal();
@@ -345,157 +391,197 @@ export default function App() {
   return (
     <LazyMotion features={domAnimation}>
       <MotionConfig reducedMotion="user">
-      <>
-      <header className="navbar">
-        <a href="#home" className="logo">
-          Pravin<span></span>
-        </a>
+        <>
+          <header className="sticky top-2 z-10 mx-[3%] flex flex-wrap items-center justify-between gap-[15px] rounded-[18px] border border-white/80 bg-white/75 px-[5%] py-[15px] shadow-[0_10px_30px_rgba(21,38,78,0.08)] backdrop-blur-xl min-[601px]:mx-[4%] min-[601px]:flex-nowrap min-[601px]:px-[4%] min-[601px]:py-[14px]">
+            <a
+              href="#home"
+              className="font-head text-[25px] font-bold text-ink"
+            >
+              Pravin<span className="text-blue"></span>
+            </a>
 
-        <nav>
-          <a href="#home">Home</a>
-          <a href="#about">About</a>
-          <a href="#projects">Projects</a>
-          <a href="#skills">Skills</a>
-          <a href="#contact">Contact</a>
-        </nav>
+            <nav className="order-3 flex w-full justify-between gap-3 min-[601px]:order-none min-[601px]:w-auto min-[601px]:justify-normal min-[901px]:gap-[25px]">
+              <a href="#home" className={NAV_LINK}>
+                Home
+              </a>
+              <a href="#about" className={NAV_LINK}>
+                About
+              </a>
+              <a href="#projects" className={NAV_LINK}>
+                Projects
+              </a>
+              <a href="#skills" className={NAV_LINK}>
+                Skills
+              </a>
+              <a href="#contact" className={NAV_LINK}>
+                Contact
+              </a>
+            </nav>
 
-        <a href="#contact" className="nav-button">
-          Let's Connect ↗
-        </a>
-      </header>
+            <a href="#contact" className={`${BUTTON_BASE} ${BUTTON_PRIMARY}`}>
+              Let's Connect ↗
+            </a>
+          </header>
 
-      <main id="main-content">
-        {/* HERO */}
-        <section className="hero" id="home">
-          <div className="hero-content">
-            <p className="eyebrow">MERN STACK DEVELOPER</p>
+          <main id="main-content">
+            {/* HERO */}
+            <section
+              className="grid min-h-[540px] grid-cols-1 items-center gap-[60px] px-[5%] py-[50px] min-[601px]:px-[7%] min-[601px]:py-[60px] min-[901px]:grid-cols-[1.1fr_0.9fr]"
+              id="home"
+            >
+              <div>
+                <p className="text-[12px] font-bold tracking-[2px] text-blue">
+                  MERN STACK DEVELOPER
+                </p>
 
-            <h1 className="hero-title">
-              Hi, I'm
-              <br />
-              <span className="hero-name">
-                {HERO_NAME_LETTERS.map((character, index) => (
-                  <span
-                    className="hero-name-letter"
-                    key={`${character}-${index}`}
-                    style={{ animationDelay: `${0.15 + index * 0.075}s` }}
-                  >
-                    {character === " " ? "\u00a0" : character}
+                <h1 className="my-[15px] text-[clamp(52px,9vw,96px)] leading-[1.02] font-extrabold tracking-[-0.02em] text-[#111b35]">
+                  Hi, I'm
+                  <br />
+                  <span className="hero-name whitespace-nowrap text-blue">
+                    {HERO_NAME_LETTERS.map((character, index) => (
+                      <span
+                        className="hero-name-letter"
+                        key={`${character}-${index}`}
+                        style={{ animationDelay: `${0.15 + index * 0.075}s` }}
+                      >
+                        {character === " " ? "\u00a0" : character}
+                      </span>
+                    ))}
                   </span>
-                ))}
-              </span>
-            </h1>
+                </h1>
 
-            <p className="hero-description">
-              I build dashboards, recruitment workflows, and food-ordering
-              experiences with React and JavaScript. My engineering background
-              shapes how I debug problems and design interfaces.
-            </p>
+                <p className="max-w-[550px] text-[16px]">
+                  I build scalable MERN stack applications with modern React
+                  interfaces, secure APIs, and responsive user experiences. I
+                  combine full-stack development skills with my engineering
+                  background to solve real-world problems.
+                </p>
 
-            <div className="hero-open-chip">
-              <span aria-hidden="true"></span>
-              Available for opportunities
-            </div>
+                <div className="hero-open-chip mt-1.5 inline-flex items-center gap-[9px] rounded-full border border-[#dce8df] bg-white/88 px-3.5 py-[9px] text-[13px] font-bold text-[#33466c] shadow-[0_8px_24px_rgba(17,27,53,0.06)]">
+                  <span
+                    className="h-2 w-2 rounded-full bg-[#22a06b] shadow-[0_0_0_4px_rgba(34,160,107,0.12)]"
+                    aria-hidden="true"
+                  ></span>
+                  Available for opportunities
+                </div>
 
-            <div className="hero-buttons">
-              <a href="#projects" className="button primary">
-                Explore Projects ↗
-              </a>
+                <div className="mt-[25px] flex flex-wrap gap-3">
+                  <a
+                    href="#projects"
+                    className={`${BUTTON_BASE} ${BUTTON_PRIMARY}`}
+                  >
+                    Explore Projects ↗
+                  </a>
 
-              <a
-                href="/Pravin_R_Frontend_Developer_Resume_.pdf"
-                download
-                className="button secondary"
+                  <a
+                    href="/Pravin_R_Full_Stack_Resume_.pdf"
+                    download
+                    className={`${BUTTON_BASE} ${BUTTON_SECONDARY}`}
+                  >
+                    Download Resume ↓
+                  </a>
+                </div>
+
+                <div
+                  className="mt-6 flex gap-3"
+                  aria-label="Social profiles"
+                >
+                  <a
+                    href="https://github.com/Pravin13-R"
+                    target="_blank"
+                    rel="noreferrer"
+                    aria-label="GitHub profile"
+                    className="grid h-[42px] w-[42px] place-items-center rounded-full border border-line bg-surface text-muted transition-[color,border-color,transform,box-shadow] duration-200 hover:-translate-y-[3px] hover:border-blue hover:text-blue hover:shadow-[0_8px_20px_rgba(36,91,250,0.12)] focus-visible:outline-3 focus-visible:outline-offset-3 focus-visible:outline-blue"
+                  >
+                    <Github size={20} aria-hidden="true" />
+                  </a>
+                  <a
+                    href="https://www.linkedin.com/in/pravin-r-dev"
+                    target="_blank"
+                    rel="noreferrer"
+                    aria-label="LinkedIn profile"
+                    className="grid h-[42px] w-[42px] place-items-center rounded-full border border-line bg-surface text-muted transition-[color,border-color,transform,box-shadow] duration-200 hover:-translate-y-[3px] hover:border-blue hover:text-blue hover:shadow-[0_8px_20px_rgba(36,91,250,0.12)] focus-visible:outline-3 focus-visible:outline-offset-3 focus-visible:outline-blue"
+                  >
+                    <Linkedin size={20} aria-hidden="true" />
+                  </a>
+                  <a
+                    href="mailto:rameshpravin1@gmail.com"
+                    aria-label="Email Pravin"
+                    className="grid h-[42px] w-[42px] place-items-center rounded-full border border-line bg-surface text-muted transition-[color,border-color,transform,box-shadow] duration-200 hover:-translate-y-[3px] hover:border-blue hover:text-blue hover:shadow-[0_8px_20px_rgba(36,91,250,0.12)] focus-visible:outline-3 focus-visible:outline-offset-3 focus-visible:outline-blue"
+                  >
+                    <Mail size={20} aria-hidden="true" />
+                  </a>
+                </div>
+              </div>
+
+              <div className="grid min-h-[280px] place-items-center min-[601px]:min-h-[350px]">
+                <div className="hero-image-wrapper group isolate relative flex items-center justify-center">
+                  <div
+                    className="hero-image-glow absolute -z-1 aspect-square w-[105%] rounded-full opacity-[0.17] blur-[35px]"
+                    aria-hidden="true"
+                  ></div>
+                  <div className="relative aspect-square w-[min(300px,72vw)] rounded-full bg-[linear-gradient(135deg,#ffffff,#dce5ff)] p-2 shadow-[0_25px_65px_rgba(40,93,255,0.14)] transition-[transform,box-shadow] duration-[450ms] group-hover:scale-[1.035] group-hover:shadow-[0_30px_80px_rgba(40,93,255,0.23)] motion-reduce:transition-none min-[601px]:w-[min(390px,75vw)]">
+                    <img
+                      src="/images/pravin.jpeg.webp"
+                      alt="Pravin R - MERN Stack Developer"
+                      width="700"
+                      height="536"
+                      loading="eager"
+                      fetchPriority="high"
+                      decoding="sync"
+                      className="block h-full w-full rounded-full object-cover object-[center_22%] transition-transform duration-600 group-hover:scale-[1.035] motion-reduce:transition-none"
+                    />
+                  </div>
+                </div>
+              </div>
+            </section>
+
+            {/* ABOUT */}
+            <About />
+
+            {/* PROJECTS */}
+            <ProjectsSection reveal={projectsReveal} />
+
+            {/* SKILLS */}
+            <Skills />
+
+            {/* CONTACT */}
+            <Contact />
+          </main>
+
+          <motion.footer
+            className="border-t border-line px-[7%] py-[25px] text-[13px] text-muted"
+            {...footerReveal}
+            viewport={footerViewport}
+          >
+            <div className="flex flex-wrap items-center justify-between gap-5 min-[601px]:flex-nowrap">
+              <span>© 2026 Pravin R · Built with React</span>
+              <div
+                className="flex items-center gap-3"
+                aria-label="Social profiles"
               >
-                Download Resume ↓
-              </a>
-            </div>
-
-            <div className="hero-social-links" aria-label="Social profiles">
-              <a
-                href="https://github.com/Pravin13-R"
-                target="_blank"
-                rel="noreferrer"
-                aria-label="GitHub profile"
-              >
-                <Github size={20} aria-hidden="true" />
-              </a>
-              <a
-                href="https://www.linkedin.com/in/pravin-r-dev"
-                target="_blank"
-                rel="noreferrer"
-                aria-label="LinkedIn profile"
-              >
-                <Linkedin size={20} aria-hidden="true" />
-              </a>
-              <a
-                href="mailto:rameshpravin1@gmail.com"
-                aria-label="Email Pravin"
-              >
-                <Mail size={20} aria-hidden="true" />
-              </a>
-            </div>
-          </div>
-
-          <div className="hero-art">
-            <div className="hero-image-wrapper">
-              <div className="hero-image-glow" aria-hidden="true"></div>
-              <div className="hero-image">
-                <img
-                  src="/images/pravin.jpeg.webp"
-                  alt="Pravin R - MERN Stack Developer"
-                  width="700"
-                  height="536"
-                  loading="eager"
-                  fetchPriority="high"
-                  decoding="sync"
-                />
+                <a
+                  href="https://github.com/Pravin13-R"
+                  target="_blank"
+                  rel="noreferrer"
+                  aria-label="GitHub profile"
+                  className="grid h-9 w-9 place-items-center rounded-full border border-line text-muted transition-[color,border-color,transform] duration-200 hover:-translate-y-0.5 hover:border-blue hover:text-blue focus-visible:outline-3 focus-visible:outline-offset-3 focus-visible:outline-blue"
+                >
+                  <Github size={18} aria-hidden="true" />
+                </a>
+                <a
+                  href="https://www.linkedin.com/in/pravin-r-dev"
+                  target="_blank"
+                  rel="noreferrer"
+                  aria-label="LinkedIn profile"
+                  className="grid h-9 w-9 place-items-center rounded-full border border-line text-muted transition-[color,border-color,transform] duration-200 hover:-translate-y-0.5 hover:border-blue hover:text-blue focus-visible:outline-3 focus-visible:outline-offset-3 focus-visible:outline-blue"
+                >
+                  <Linkedin size={18} aria-hidden="true" />
+                </a>
               </div>
             </div>
-          </div>
-        </section>
-
-        {/* ABOUT */}
-        <About />
-        
-
-        {/* PROJECTS */}
-        <ProjectsSection reveal={projectsReveal} />
-
-         {/* SKILLS */}
-        <Skills />
-
-        {/* CONTACT */}
-        <Contact />
-      </main>
-
-      <motion.footer
-        {...footerReveal}
-        viewport={footerViewport}
-      >
-        <div className="footer-content">
-          <span>© 2026 Pravin R · Built with React</span>
-          <div className="footer-social-links" aria-label="Social profiles">
-            <a
-              href="https://github.com/Pravin13-R"
-              target="_blank"
-              rel="noreferrer"
-              aria-label="GitHub profile"
-            >
-              <Github size={18} aria-hidden="true" />
-            </a>
-            <a
-              href="https://www.linkedin.com/in/pravin-r-dev"
-              target="_blank"
-              rel="noreferrer"
-              aria-label="LinkedIn profile"
-            >
-              <Linkedin size={18} aria-hidden="true" />
-            </a>
-          </div>
-        </div>
-      </motion.footer>
-      </>
+          </motion.footer>
+        </>
       </MotionConfig>
     </LazyMotion>
   );
