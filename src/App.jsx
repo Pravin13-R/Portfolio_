@@ -46,7 +46,7 @@ const projects = [
     image: "/images/CustomOrder.svg",
     category: "Food Ordering Application",
     description:
-      "A food-ordering app where customers can browse menu items, customize meals, manage a cart, and save and track orders in the browser.",
+      "A responsive food-ordering app with meal customization, dynamic pricing, persistent cart state via Zustand, and 19 passing Vitest tests.",
 
     tech: ["React", "Vite", "React Router", "Zustand"],
 
@@ -136,9 +136,9 @@ const projectCardVariants = {
 function ProjectActions({ project, number }) {
   const justifyClass =
     number === 2
-      ? "justify-center"
+      ? "justify-start min-[1025px]:justify-center"
       : number === 3
-        ? "justify-end"
+        ? "justify-start min-[1025px]:justify-end"
         : "justify-start";
 
   return (
@@ -279,7 +279,7 @@ const ProjectCard = memo(function ProjectCard({
       </div>
 
       <div
-        className={`flex flex-wrap gap-1.5${number === 3 ? " translate-x-2" : ""}`}
+        className="flex flex-wrap gap-1.5"
         aria-label={`${project.title} technologies`}
       >
         {project.tech.map((tech) => (
@@ -338,7 +338,8 @@ function ProjectsSection({ reveal }) {
         className="-mt-[15px] mb-[30px] text-muted"
         variants={revealItemsVariants}
       >
-        A selection of projects showcasing my MERN stack development work.
+        Real applications covering role-based auth, database transactions,
+        analytics, and automated testing.
       </motion.p>
 
       <motion.div
@@ -381,6 +382,8 @@ const NAV_LINK =
   "nav-link relative px-1 py-2 text-[14px] font-semibold text-muted transition-colors duration-200 hover:text-blue";
 
 export default function App() {
+  const heroRef = useRef(null);
+  const [heroVisible, setHeroVisible] = useState(true);
   const projectsReveal = useScrollReveal();
   const footerReveal = useScrollReveal();
   const footerViewport = useMemo(
@@ -388,11 +391,23 @@ export default function App() {
     [footerReveal.viewport],
   );
 
+  useEffect(() => {
+    const node = heroRef.current;
+    if (!node || !("IntersectionObserver" in window)) return undefined;
+
+    const observer = new IntersectionObserver(
+      ([entry]) => setHeroVisible(entry.isIntersecting),
+      { threshold: 0.05 },
+    );
+    observer.observe(node);
+    return () => observer.disconnect();
+  }, []);
+
   return (
     <LazyMotion features={domAnimation}>
       <MotionConfig reducedMotion="user">
         <>
-          <header className="sticky top-2 z-10 mx-[3%] flex flex-wrap items-center justify-between gap-[15px] rounded-[18px] border border-white/80 bg-white/75 px-[5%] py-[15px] shadow-[0_10px_30px_rgba(21,38,78,0.08)] backdrop-blur-xl min-[601px]:mx-[4%] min-[601px]:flex-nowrap min-[601px]:px-[4%] min-[601px]:py-[14px]">
+          <header className="sticky top-2 z-10 mx-[3%] flex flex-wrap items-center justify-between gap-[15px] rounded-[18px] border border-white/80 bg-white/88 px-[5%] py-[15px] shadow-[0_8px_22px_rgba(21,38,78,0.07)] backdrop-blur-[8px] min-[601px]:mx-[4%] min-[601px]:flex-nowrap min-[601px]:px-[4%] min-[601px]:py-[14px]">
             <a
               href="#home"
               className="font-head text-[25px] font-bold text-ink"
@@ -426,6 +441,8 @@ export default function App() {
           <main id="main-content">
             {/* HERO */}
             <section
+              ref={heroRef}
+              data-hero-visible={heroVisible}
               className="grid min-h-[540px] grid-cols-1 items-center gap-[60px] px-[5%] py-[50px] min-[601px]:px-[7%] min-[601px]:py-[60px] min-[901px]:grid-cols-[1.1fr_0.9fr]"
               id="home"
             >
@@ -451,10 +468,9 @@ export default function App() {
                 </h1>
 
                 <p className="max-w-[550px] text-[16px]">
-                  I build scalable MERN stack applications with modern React
-                  interfaces, secure APIs, and responsive user experiences. I
-                  combine full-stack development skills with my engineering
-                  background to solve real-world problems.
+                  I build full-stack MERN applications—from inventory ERPs and
+                  hiring pipelines to custom ordering flows—focused on secure
+                  REST APIs, clean React UIs, and dependable data.
                 </p>
 
                 <div className="hero-open-chip mt-1.5 inline-flex items-center gap-[9px] rounded-full border border-[#dce8df] bg-white/88 px-3.5 py-[9px] text-[13px] font-bold text-[#33466c] shadow-[0_8px_24px_rgba(17,27,53,0.06)]">
@@ -517,15 +533,15 @@ export default function App() {
               <div className="grid min-h-[280px] place-items-center min-[601px]:min-h-[350px]">
                 <div className="hero-image-wrapper group isolate relative flex items-center justify-center">
                   <div
-                    className="hero-image-glow absolute -z-1 aspect-square w-[105%] rounded-full opacity-[0.17] blur-[35px]"
+                    className="hero-image-glow absolute -z-1 aspect-square w-[125%] rounded-full"
                     aria-hidden="true"
                   ></div>
                   <div className="relative aspect-square w-[min(300px,72vw)] rounded-full bg-[linear-gradient(135deg,#ffffff,#dce5ff)] p-2 shadow-[0_25px_65px_rgba(40,93,255,0.14)] transition-[transform,box-shadow] duration-[450ms] group-hover:scale-[1.035] group-hover:shadow-[0_30px_80px_rgba(40,93,255,0.23)] motion-reduce:transition-none min-[601px]:w-[min(390px,75vw)]">
                     <img
-                      src="/images/pravin1.png"
+                      src="/images/pravin1.webp"
                       alt="Pravin R - MERN Stack Developer"
-                      width="1122"
-                      height="1402"
+                      width="800"
+                      height="1000"
                       loading="eager"
                       fetchPriority="high"
                       decoding="sync"
@@ -555,7 +571,7 @@ export default function App() {
             viewport={footerViewport}
           >
             <div className="flex flex-wrap items-center justify-between gap-5 min-[601px]:flex-nowrap">
-              <span>© 2026 Pravin R · Built with React</span>
+              <span>© {new Date().getFullYear()} Pravin R · Built with React &amp; Tailwind CSS</span>
               <div
                 className="flex items-center gap-3"
                 aria-label="Social profiles"

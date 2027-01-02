@@ -31,6 +31,7 @@
     position: fixed;
     inset: 0;
     z-index: -1;
+    transform: translateZ(0);
     background:
       radial-gradient(circle at 82% 10%, rgba(49, 93, 245, 0.1), transparent 24rem),
       radial-gradient(circle at 12% 46%, rgba(124, 99, 244, 0.07), transparent 22rem),
@@ -109,20 +110,26 @@
 }
 
 .hero-image-wrapper {
-  will-change: transform;
   animation: heroFloat 5s ease-in-out infinite;
 }
 
 .hero-image-glow {
-  background: conic-gradient(
-    from 0deg,
-    #285dff,
-    #9c8aff,
-    #77c7ff,
-    #285dff
+  background: radial-gradient(
+    circle,
+    rgba(40, 93, 255, 0.32) 0%,
+    rgba(156, 138, 255, 0.22) 38%,
+    rgba(119, 199, 255, 0.08) 62%,
+    transparent 74%
   );
-  will-change: transform, opacity;
   animation: glowPulse 4s ease-in-out infinite;
+}
+
+#home[data-hero-visible="false"] .hero-name-letter,
+#home[data-hero-visible="false"] .hero-name::after,
+#home[data-hero-visible="false"] .hero-open-chip,
+#home[data-hero-visible="false"] .hero-image-wrapper,
+#home[data-hero-visible="false"] .hero-image-glow {
+  animation-play-state: paused;
 }
 
 @keyframes heroNameType {
@@ -164,13 +171,13 @@
 @keyframes glowPulse {
   0%,
   100% {
-    opacity: 0.12;
-    transform: scale(0.96);
+    opacity: 0.55;
+    transform: scale(0.95);
   }
 
   50% {
-    opacity: 0.24;
-    transform: scale(1.05);
+    opacity: 0.9;
+    transform: scale(1.06);
   }
 }
 
@@ -331,7 +338,6 @@
   .hero-image-wrapper,
   .hero-image-glow,
   .hero-open-chip {
-    will-change: auto;
     animation: none;
   }
 

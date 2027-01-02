@@ -1,27 +1,25 @@
 import { useMemo } from "react";
 
 export const revealSectionVariants = {
-  hidden: { opacity: 0, y: 24, scale: 0.985 },
+  hidden: { opacity: 0, y: 20 },
   visible: {
     opacity: 1,
     y: 0,
-    scale: 1,
     transition: {
-      duration: 0.42,
+      duration: 0.35,
       ease: [0.22, 1, 0.36, 1],
-      staggerChildren: 0.06,
+      staggerChildren: 0.05,
       delayChildren: 0.02,
     },
   },
 };
 
 export const revealItemsVariants = {
-  hidden: { opacity: 0, y: 16, scale: 0.99 },
+  hidden: { opacity: 0, y: 14 },
   visible: {
     opacity: 1,
     y: 0,
-    scale: 1,
-    transition: { duration: 0.3, ease: [0.22, 1, 0.36, 1] },
+    transition: { duration: 0.25, ease: [0.22, 1, 0.36, 1] },
   },
 };
 

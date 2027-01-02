@@ -33,7 +33,8 @@ const skills = [
     icon: siReact,
     spanClass: WIDE_SPAN,
     iconClass: "bg-[#e4f5ff] text-[#149eca]",
-    description: "Building reusable and interactive UI components.",
+    description:
+      "Reusable components, Hooks, Context API, and React Router SPAs.",
   },
   {
     name: "Node.js",
@@ -41,7 +42,8 @@ const skills = [
     icon: siNodedotjs,
     spanClass: DESKTOP_WIDE_SPAN,
     iconClass: "bg-[#e9f7e8] text-[#3c873a]",
-    description: "Running scalable server-side JavaScript applications.",
+    description:
+      "Server-side JavaScript powering REST APIs and backend logic.",
   },
   {
     name: "JavaScript",
@@ -49,7 +51,8 @@ const skills = [
     icon: siJavascript,
     spanClass: WIDE_SPAN,
     iconClass: "bg-[#fff7d6] text-[#a88700]",
-    description: "Creating dynamic and functional web experiences.",
+    description:
+      "Modern ES6+, async/await, and clean client- and server-side logic.",
   },
   {
     name: "MongoDB",
@@ -57,7 +60,8 @@ const skills = [
     icon: siMongodb,
     spanClass: STANDARD_SPAN,
     iconClass: "bg-[#e6f7ec] text-[#007b42]",
-    description: "Storing and managing flexible document-based data.",
+    description:
+      "Document modeling with Mongoose, aggregation pipelines, and transactions.",
   },
   {
     name: "Express.js",
@@ -65,7 +69,8 @@ const skills = [
     icon: siExpress,
     spanClass: STANDARD_SPAN,
     iconClass: "bg-[#eef0f4] text-[#222938]",
-    description: "Building fast REST APIs and backend middleware.",
+    description:
+      "REST routes, middleware pipelines, auth guards, and Zod validation.",
   },
   {
     name: "HTML5",
@@ -73,7 +78,8 @@ const skills = [
     icon: siHtml5,
     spanClass: STANDARD_SPAN,
     iconClass: "bg-[#fff0e8] text-[#e45b2c]",
-    description: "Structuring accessible web content.",
+    description:
+      "Semantic, accessible markup structured for usability and SEO.",
   },
   {
     name: "CSS3",
@@ -81,7 +87,8 @@ const skills = [
     icon: siCss,
     spanClass: STANDARD_SPAN,
     iconClass: "bg-[#e9f0ff] text-blue",
-    description: "Designing responsive and modern interfaces.",
+    description:
+      "Responsive layouts, Flexbox/Grid, and smooth reduced-motion animations.",
   },
   {
     name: "Tailwind CSS",
@@ -89,7 +96,8 @@ const skills = [
     icon: siTailwindcss,
     spanClass: STANDARD_SPAN,
     iconClass: "bg-[#e0f7fa] text-[#06b6d4]",
-    description: "Rapidly styling modern, responsive UIs with utility classes.",
+    description:
+      "Consistent, responsive UI styling built quickly with utility classes.",
   },
   {
     name: "Bootstrap",
@@ -105,7 +113,8 @@ const skills = [
     icon: siSwagger,
     spanClass: STANDARD_SPAN,
     iconClass: "bg-[#e6fff5] text-[#0b9c72]",
-    description: "Connecting frontend applications with APIs.",
+    description:
+      "Designing, integrating, and securing JSON APIs with JWT and RBAC.",
   },
   {
     name: "Postman",
@@ -113,7 +122,8 @@ const skills = [
     icon: siPostman,
     spanClass: STANDARD_SPAN,
     iconClass: "bg-[#fff0e8] text-[#e85d2a]",
-    description: "Testing, debugging, and documenting API endpoints.",
+    description:
+      "Testing, debugging, and validating API endpoints and auth flows.",
   },
   {
     name: "Git",
@@ -121,7 +131,8 @@ const skills = [
     icon: siGit,
     spanClass: STANDARD_SPAN,
     iconClass: "bg-[#fff0e9] text-[#e65b35]",
-    description: "Tracking code changes and managing versions.",
+    description:
+      "Clean branching, commit history, and collaborative version control.",
   },
   {
     name: "GitHub",
@@ -129,7 +140,8 @@ const skills = [
     icon: siGithub,
     spanClass: STANDARD_SPAN,
     iconClass: "bg-[#edf0f5] text-ink",
-    description: "Collaborating and hosting development projects.",
+    description:
+      "Hosting repositories, tracking issues, and shipping project updates.",
   },
 ];
 
@@ -156,8 +168,8 @@ export default function Skills() {
           </h2>
 
           <p className="max-w-[520px] text-[16px] leading-[1.7] text-[#64718b]">
-            Technologies and tools I use to build modern, responsive, and
-            full-stack MERN web applications.
+            The core stack and everyday tools I rely on to ship full-stack MERN
+            applications.
           </p>
         </motion.div>
 
@@ -167,7 +179,7 @@ export default function Skills() {
         >
           {skills.map((skill, index) => (
             <motion.article
-              className={`relative flex min-h-[190px] flex-col justify-start overflow-hidden rounded-[18px] border border-line bg-surface p-[18px] shadow-[0_10px_35px_rgba(26,50,100,0.04)] transition-[transform,box-shadow,border-color] duration-350 hover:-translate-y-[7px] hover:border-[#c8d6ff] hover:shadow-[0_20px_45px_rgba(36,91,250,0.12)] motion-reduce:transition-none motion-reduce:hover:translate-y-0 min-[481px]:min-h-0 ${skill.spanClass}`}
+              className={`relative flex min-h-[190px] flex-col justify-start overflow-hidden rounded-[18px] border border-line bg-surface p-[18px] shadow-[0_6px_20px_rgba(26,50,100,0.04)] transition-[transform,box-shadow,border-color] duration-250 hover:-translate-y-[5px] hover:border-[#c8d6ff] hover:shadow-[0_14px_28px_rgba(36,91,250,0.11)] motion-reduce:transition-none motion-reduce:hover:translate-y-0 min-[481px]:min-h-0 ${skill.spanClass}`}
               key={skill.name}
               variants={revealFadeVariants}
             >

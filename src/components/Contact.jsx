@@ -68,9 +68,8 @@ const Contact = () => {
           </h2>
 
           <p className="mt-6 max-w-[600px] text-[15px] leading-[1.8] text-[#64708a] min-[561px]:text-[17px] min-[561px]:leading-[1.9]">
-            I'm always open to discussing new opportunities, creative ideas, and
-            ways to build something meaningful together. Let's turn your ideas
-            into reality.
+            Whether you're hiring for a MERN Stack Developer role, looking for a
+            collaborator, or have a project question—I'd love to hear from you.
           </p>
         </motion.div>
 
@@ -92,8 +91,8 @@ const Contact = () => {
                 Let's start a conversation.
               </h3>
               <p className="m-0 text-[14px] leading-[1.8] text-[#64708a]">
-                Looking for a MERN Stack Developer or have an exciting
-                opportunity? Feel free to reach out.
+                Reach out directly by email or send a quick message using the
+                form. I typically reply within a day.
               </p>
             </motion.div>
 
@@ -152,7 +151,7 @@ const Contact = () => {
                   MERN Stack Developer Roles
                 </strong>
                 <small className="text-[12px] text-[#7b859b]">
-                  Remote opportunities welcome
+                  Full-time roles, internships &amp; remote work
                 </small>
               </div>
             </motion.div>
@@ -191,7 +190,7 @@ const Contact = () => {
 
           {/* Right side: form */}
           <motion.div
-            className="rounded-[18px] border border-[#dee6f5]/90 bg-white px-[17px] py-[23px] shadow-[0_24px_70px_rgba(17,27,53,0.065)] min-[561px]:rounded-[24px] min-[561px]:p-[30px] min-[901px]:p-[38px]"
+            className="rounded-[18px] border border-[#dee6f5]/90 bg-white px-[17px] py-[23px] shadow-[0_14px_34px_rgba(17,27,53,0.06)] min-[561px]:rounded-[24px] min-[561px]:p-[30px] min-[901px]:p-[38px]"
             variants={revealItemsVariants}
           >
             <motion.div className="mb-7" variants={revealItemsVariants}>
@@ -303,7 +302,7 @@ const Contact = () => {
           variants={revealItemsVariants}
         >
           <span className="text-[10px] font-extrabold tracking-[1.6px] text-[#7b859b] min-[561px]:text-[11px]">
-            GOOD THINGS START WITH A HELLO.
+            LET'S BUILD SOMETHING USEFUL.
           </span>
           <a
             href="mailto:rameshpravin1@gmail.com"
